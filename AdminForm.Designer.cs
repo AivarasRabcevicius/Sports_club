@@ -13,6 +13,8 @@ partial class AdminForm
     /// Clean up any resources being used.
     /// </summary>
     /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+    
+    //Polymorphism demonstration
     protected override void Dispose(bool disposing)
     {
         if (disposing && (components != null))
@@ -44,6 +46,8 @@ partial class AdminForm
         label3 = new System.Windows.Forms.Label();
         label4 = new System.Windows.Forms.Label();
         label5 = new System.Windows.Forms.Label();
+        btnTypes = new System.Windows.Forms.Button();
+        btnRooms = new System.Windows.Forms.Button();
         ((System.ComponentModel.ISupportInitialize)dgvUsers).BeginInit();
         SuspendLayout();
         // 
@@ -51,41 +55,38 @@ partial class AdminForm
         // 
         dgvUsers.AllowUserToAddRows = false;
         dgvUsers.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dgvUsers.Location = new System.Drawing.Point(62, 48);
+        dgvUsers.Location = new System.Drawing.Point(12, 1);
         dgvUsers.Name = "dgvUsers";
         dgvUsers.ReadOnly = true;
         dgvUsers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-        dgvUsers.Size = new System.Drawing.Size(240, 362);
+        dgvUsers.Size = new System.Drawing.Size(776, 188);
         dgvUsers.TabIndex = 0;
         dgvUsers.Text = "dataGridView1";
         // 
         // txtFirstName
         // 
-        txtFirstName.Location = new System.Drawing.Point(525, 92);
+        txtFirstName.Location = new System.Drawing.Point(118, 192);
         txtFirstName.Name = "txtFirstName";
         txtFirstName.Size = new System.Drawing.Size(100, 23);
         txtFirstName.TabIndex = 1;
-        /*
-        txtFirstName.TextChanged += txtFirstName_TextChanged;
-        */
         // 
         // txtLastName
         // 
-        txtLastName.Location = new System.Drawing.Point(525, 121);
+        txtLastName.Location = new System.Drawing.Point(118, 221);
         txtLastName.Name = "txtLastName";
         txtLastName.Size = new System.Drawing.Size(100, 23);
         txtLastName.TabIndex = 2;
         // 
         // txtEmail
         // 
-        txtEmail.Location = new System.Drawing.Point(525, 150);
+        txtEmail.Location = new System.Drawing.Point(118, 250);
         txtEmail.Name = "txtEmail";
         txtEmail.Size = new System.Drawing.Size(100, 23);
         txtEmail.TabIndex = 3;
         // 
         // txtPassword
         // 
-        txtPassword.Location = new System.Drawing.Point(525, 179);
+        txtPassword.Location = new System.Drawing.Point(118, 279);
         txtPassword.Name = "txtPassword";
         txtPassword.Size = new System.Drawing.Size(100, 23);
         txtPassword.TabIndex = 4;
@@ -95,14 +96,14 @@ partial class AdminForm
         // 
         cmbRole.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
         cmbRole.FormattingEnabled = true;
-        cmbRole.Location = new System.Drawing.Point(525, 209);
+        cmbRole.Location = new System.Drawing.Point(118, 309);
         cmbRole.Name = "cmbRole";
         cmbRole.Size = new System.Drawing.Size(121, 23);
         cmbRole.TabIndex = 5;
         // 
         // btnAdd
         // 
-        btnAdd.Location = new System.Drawing.Point(525, 309);
+        btnAdd.Location = new System.Drawing.Point(37, 338);
         btnAdd.Name = "btnAdd";
         btnAdd.Size = new System.Drawing.Size(75, 23);
         btnAdd.TabIndex = 6;
@@ -112,7 +113,7 @@ partial class AdminForm
         // 
         // btnDelete
         // 
-        btnDelete.Location = new System.Drawing.Point(525, 338);
+        btnDelete.Location = new System.Drawing.Point(118, 338);
         btnDelete.Name = "btnDelete";
         btnDelete.Size = new System.Drawing.Size(95, 23);
         btnDelete.TabIndex = 7;
@@ -122,18 +123,15 @@ partial class AdminForm
         // 
         // label1
         // 
-        label1.Location = new System.Drawing.Point(419, 92);
+        label1.Location = new System.Drawing.Point(12, 192);
         label1.Name = "label1";
         label1.Size = new System.Drawing.Size(100, 23);
         label1.TabIndex = 8;
         label1.Text = "First name";
-        /*
-        label1.Click += label1_Click;
-        */
         // 
         // label2
         // 
-        label2.Location = new System.Drawing.Point(419, 121);
+        label2.Location = new System.Drawing.Point(12, 221);
         label2.Name = "label2";
         label2.Size = new System.Drawing.Size(100, 23);
         label2.TabIndex = 9;
@@ -141,7 +139,7 @@ partial class AdminForm
         // 
         // label3
         // 
-        label3.Location = new System.Drawing.Point(419, 150);
+        label3.Location = new System.Drawing.Point(12, 250);
         label3.Name = "label3";
         label3.Size = new System.Drawing.Size(100, 23);
         label3.TabIndex = 10;
@@ -149,7 +147,7 @@ partial class AdminForm
         // 
         // label4
         // 
-        label4.Location = new System.Drawing.Point(419, 179);
+        label4.Location = new System.Drawing.Point(12, 279);
         label4.Name = "label4";
         label4.Size = new System.Drawing.Size(100, 23);
         label4.TabIndex = 11;
@@ -157,17 +155,39 @@ partial class AdminForm
         // 
         // label5
         // 
-        label5.Location = new System.Drawing.Point(419, 209);
+        label5.Location = new System.Drawing.Point(12, 309);
         label5.Name = "label5";
         label5.Size = new System.Drawing.Size(100, 23);
         label5.TabIndex = 12;
         label5.Text = "Role";
+        // 
+        // btnTypes
+        // 
+        btnTypes.Location = new System.Drawing.Point(355, 322);
+        btnTypes.Name = "btnTypes";
+        btnTypes.Size = new System.Drawing.Size(156, 23);
+        btnTypes.TabIndex = 13;
+        btnTypes.Text = "Membership types";
+        btnTypes.UseVisualStyleBackColor = true;
+        btnTypes.Click += btnTypes_Click;
+        // 
+        // btnRooms
+        // 
+        btnRooms.Location = new System.Drawing.Point(517, 322);
+        btnRooms.Name = "btnRooms";
+        btnRooms.Size = new System.Drawing.Size(75, 23);
+        btnRooms.TabIndex = 14;
+        btnRooms.Text = "Rooms";
+        btnRooms.UseVisualStyleBackColor = true;
+        btnRooms.Click += btnRooms_Click;
         // 
         // AdminForm
         // 
         AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         ClientSize = new System.Drawing.Size(800, 450);
+        Controls.Add(btnRooms);
+        Controls.Add(btnTypes);
         Controls.Add(label5);
         Controls.Add(label4);
         Controls.Add(label3);
@@ -186,6 +206,9 @@ partial class AdminForm
         ResumeLayout(false);
         PerformLayout();
     }
+
+    private System.Windows.Forms.Button btnTypes;
+    private System.Windows.Forms.Button btnRooms;
 
     private System.Windows.Forms.Label label5;
 

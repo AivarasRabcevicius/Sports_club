@@ -21,8 +21,16 @@ public partial class CreateAdminForm : Form
             return;
         }
 
-        Database.AddUser(txtFirstName.Text, txtLastName.Text,
-            txtEmail.Text, txtPassword.Text, "Administrator");
+        try
+        {
+            var admin = new Administrator(0, txtFirstName.Text, txtLastName.Text, txtEmail.Text);
+            Database.AddUser(admin, txtPassword.Text);
+        }
+        catch (ArgumentException ex)
+        {
+            MessageBox.Show(ex.Message);   // from the checks in the properties
+            return;
+        }
 
         MessageBox.Show("Admin account created.");
         Close();

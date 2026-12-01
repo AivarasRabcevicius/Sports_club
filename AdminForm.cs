@@ -2,6 +2,7 @@
 
 using Microsoft.Data.Sqlite;
 
+//demonstration of inheritance
 public partial class AdminForm : Form
 {
     private User currentUser;
@@ -10,8 +11,7 @@ public partial class AdminForm : Form
     {
         InitializeComponent();
         currentUser = user;
-        Text = "Administrator - " + user.FirstName + " " + user.LastName;
-
+        Text = user.GetWindowTitle();
         cmbRole.Items.Add("Administrator");
         cmbRole.Items.Add("Trainer");
         cmbRole.Items.Add("Client");
@@ -28,17 +28,22 @@ public partial class AdminForm : Form
 
     private void btnAdd_Click(object sender, EventArgs e)
     {
-        if (txtFirstName.Text == "" || txtLastName.Text == "" ||
-            txtEmail.Text == "" || txtPassword.Text == "")
+        if (txtPassword.Text == "")
         {
-            MessageBox.Show("Please fill in all fields.");
+            MessageBox.Show("Enter a password.");
             return;
         }
 
         try
         {
-            Database.AddUser(txtFirstName.Text, txtLastName.Text, txtEmail.Text,
-                             txtPassword.Text, cmbRole.Text);
+            User newUser = User.Create(0, txtFirstName.Text, txtLastName.Text,
+                txtEmail.Text, cmbRole.Text);
+            Database.AddUser(newUser, txtPassword.Text);
+        }
+        catch (ArgumentException ex)
+        {
+            MessageBox.Show(ex.Message);
+            return;
         }
         catch (SqliteException ex) when (ex.SqliteErrorCode == 19)
         {
@@ -46,14 +51,12 @@ public partial class AdminForm : Form
             return;
         }
 
-        // Clear the inputs and refresh the grid
         txtFirstName.Text = "";
         txtLastName.Text = "";
         txtEmail.Text = "";
         txtPassword.Text = "";
         LoadUsers();
     }
-
     private void btnDelete_Click_1(object sender, EventArgs e)
     {
         User? selected = dgvUsers.CurrentRow?.DataBoundItem as User;
@@ -87,5 +90,14 @@ public partial class AdminForm : Form
 
         LoadUsers();
     }
-    
+
+    private void btnTypes_Click(object sender, EventArgs e)
+    {
+        new MembershipTypesForm().ShowDialog();
+    }
+
+    private void btnRooms_Click(object sender, EventArgs e)
+    {
+        new RoomsForm().ShowDialog();
+    }
 }

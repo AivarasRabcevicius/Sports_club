@@ -18,17 +18,11 @@ public partial class LoginForm : Form
             return;
         }
 
-        Form next;
-        if (user.Role == "Administrator")
-            next = new AdminForm(user);
-        else if (user.Role == "Trainer")
-            next = new TrainerForm(user);
-        else
-            next = new ClientForm(user);
+        // The login form doesn't know or care which role this is.
+        // Each subclass decides which window to open.
+        Form next = user.CreateMainForm();
 
-        // When the role window closes, close the login form too (ends the program)
         next.FormClosed += (s, args) => Close();
-
         Hide();
         next.Show();
     }
