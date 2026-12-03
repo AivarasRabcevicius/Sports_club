@@ -643,6 +643,12 @@ public static void CancelBooking(int bookingId)
     command.Parameters.AddWithValue("$id", bookingId);
     command.ExecuteNonQuery();
 }
+// Used by the unit tests to work on a separate database file
+public static void UseDatabaseFile(string path)
+{
+    dbPath = path;
+    connectionString = "Data Source=" + dbPath;
+}
 }
 
 
@@ -805,10 +811,31 @@ public class Client : User
 
 public class MembershipType
 {
+    private int durationDays;
+    private double price;
+
     public int Id { get; set; }
     public string Name { get; set; } = "";
-    public int DurationDays { get; set; }
-    public double Price { get; set; }
+    public int DurationDays
+    {
+        get { return durationDays; }
+        set
+        {
+            if (value <= 0)
+                throw new ArgumentException("Duration must be greater than zero.");
+            durationDays = value;
+        }
+    }
+    public double Price
+    {
+        get { return price; }
+        set
+        {
+            if (value < 0)
+                throw new ArgumentException("Price cannot be negative.");
+            price = value;
+        }
+    }
 }
 
 public class Room
